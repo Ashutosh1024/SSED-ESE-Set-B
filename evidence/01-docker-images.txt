@@ -1,0 +1,8 @@
+# Docker Images
+REPOSITORY                             TAG                            IMAGE ID       SIZE
+tanishk008/food-ordering-frontend      1.0                            936e62c1b9d2   76.2MB
+tanishk008/food-ordering-backend       1.0                            6315dfcc8091   557MB
+
+# Architecture & Digests
+frontend: Arch=arm64 OS=linux RepoDigests=["tanishk008/food-ordering-frontend@sha256:936e62c1b9d2314106a06d3cb8c86b18b8c9cad45b199afe274cffc453b53d1d"]
+backend:  Arch=arm64 OS=linux RepoDigests=["tanishk008/food-ordering-backend@sha256:6315dfcc8091fa5f45ecb3b0b0a07824a8046a80acc2bb5387a284f66c742864"]

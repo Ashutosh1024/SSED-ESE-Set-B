@@ -1,0 +1,40 @@
+# Frontend Homepage (GET http://localhost:8080/)
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Fri, 18 Dec 2026 08:24:39 GMT
+Content-Type: text/html
+Content-Length: 492
+Last-Modified: Fri, 18 Dec 2026 08:19:05 GMT
+Connection: keep-alive
+ETag: "6b24ec79-1ec"
+Accept-Ranges: bytes
+
+<!doctype html><html lang="en" data-critters-container><head><meta charset="utf-8"><title>Campus Eats</title><base href="/"><style>body{margin:0;background:#fff7ed;color:#292524;font:16px system-ui}</style><link rel="stylesheet" href="styles.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.css"></noscript></head><body><app-root></app-root><script src="polyfills.js" type="module"></script><script src="main.js" type="module"></script></body></html>
+# GET /api/menu
+HTTP/1.1 200 
+Server: nginx/1.27.5
+Date: Fri, 18 Dec 2026 08:24:39 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+
+[{"price":249,"name":"Margherita Pizza","id":1},{"price":129,"name":"Veg Burger","id":2},{"price":199,"name":"Pasta Alfredo","id":3}]
+# POST /api/orders
+HTTP/1.1 200 
+Server: nginx/1.27.5
+Date: Fri, 18 Dec 2026 08:24:39 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+
+{"message":"Demo order received","items":[{"id":1,"name":"Margherita Pizza","price":249}],"orderId":"FOOD-1797582279433"}
+# Backend /health (via Kubernetes service proxy)
+{"status":"ok"}
+# Backend /actuator/health (via Kubernetes service proxy)
+{"status":"UP","groups":["liveness","readiness"]}

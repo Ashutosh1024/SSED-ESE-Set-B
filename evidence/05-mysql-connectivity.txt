@@ -1,0 +1,31 @@
+# MySQL Pod Connectivity Check
+mysql: [Warning] Using a password on the command line interface can be insecure.
+db	current_user_host	mysql_version
+food	food@%	8.0.46
+
+# Backend HikariPool & Startup Logs
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-18T08:22:38.662Z  INFO 1 --- [           main] edu.lab.food.FoodApiApplication          : Starting FoodApiApplication v1.0.0 using Java 17.0.21.1 with PID 1 (/app/app.jar started by app in /app)
+2026-12-18T08:22:38.707Z  INFO 1 --- [           main] edu.lab.food.FoodApiApplication          : No active profile set, falling back to 1 default profile: "default"
+2026-12-18T08:22:45.108Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-18T08:22:45.117Z  INFO 1 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-18T08:22:45.117Z  INFO 1 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-18T08:22:45.606Z  INFO 1 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-18T08:22:45.608Z  INFO 1 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 6750 ms
+2026-12-18T08:22:49.318Z  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-18T08:22:50.507Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-12-18T08:22:50.616Z  INFO 1 --- [           main] edu.lab.food.FoodApiApplication          : Started FoodApiApplication in 13.457 seconds (process running for 15.411)
+2026-12-18T08:22:51.158Z  INFO 1 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-18T08:22:51.158Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-18T08:22:51.159Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-18T08:24:04.618Z  INFO 1 --- [nio-8080-exec-8] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-18T08:24:05.404Z  INFO 1 --- [nio-8080-exec-8] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@8f45dc9
+2026-12-18T08:24:05.409Z  INFO 1 --- [nio-8080-exec-8] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.

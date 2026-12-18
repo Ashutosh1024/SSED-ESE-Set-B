@@ -1,0 +1,21 @@
+# OS files
+.DS_Store
+**/.DS_Store
+
+# Environment files (preserve .env.example)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Backend build artifacts
+backend/target/
+
+# Frontend dependencies and build artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Logs and temporary files
+*.log
+npm-debug.log*
