@@ -222,6 +222,7 @@ Create one Grafana alert rule:
 
 ## Student Submission & Deployment Guide
 
-- **Solution Guide**: See [DEPLOYMENT.md](./DEPLOYMENT.md) for architecture details, Docker Hub image links/digests, Kubernetes deployment steps, verification commands, and known limitations.
+- **Deployment Guide (Q1)**: See [DEPLOYMENT.md](./DEPLOYMENT.md) for architecture details, Docker Hub image links/digests, Kubernetes deployment steps, verification commands, and known limitations.
+- **Monitoring Guide (Q2)**: See [MONITORING.md](./MONITORING.md) for Prometheus and Grafana deployment steps, PromQL queries, dashboard JSON, latency alert rule, and controlled alert testing.
 - **Verification Evidence**: Saved outputs are available under [`evidence/`](./evidence/).
 

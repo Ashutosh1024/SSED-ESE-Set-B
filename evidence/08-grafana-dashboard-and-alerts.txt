@@ -1,0 +1,150 @@
+# Grafana Health
+{
+  "database": "ok",
+  "version": "12.1.0",
+  "commit": "ccd7b6ce7ea6184b8c7eb1de044174147dd9a648"
+}
+# Grafana Datasource Health
+{"details":{"application":"Prometheus","features":{"rulerApiEnabled":false}},"message":"Successfully queried the Prometheus API.","status":"OK"}
+# Grafana Dashboard Metadata & Panels
+Title: Food Ordering Application Performance
+UID: food-ordering-perf
+URL: /d/food-ordering-perf/food-ordering-application-performance
+Refresh: 10s Time: {'from': 'now-15m', 'to': 'now'}
+Panel 1: HTTP Request Rate (timeseries, ds=prometheus-food-ordering) | expr=sum(rate(http_server_requests_seconds_count{job="food-ordering-spring"}[5m]))
+Panel 2: P95 HTTP Response Latency (timeseries, ds=prometheus-food-ordering) | expr=histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job="food-ordering-spring"}[5m])))
+Panel 3: HTTP 5xx Response Rate (timeseries, ds=prometheus-food-ordering) | expr=sum(rate(http_server_requests_seconds_count{job="food-ordering-spring",status=~"5.."}[5m])) or vector(0)
+Panel 4: Backend Scrape Availability (stat, ds=prometheus-food-ordering) | expr=up{job="food-ordering-spring"}
+
+# Grafana Provisioned Alert Rule
+{
+    "id": 1,
+    "uid": "food-ordering-high-p95-latency",
+    "orgID": 1,
+    "folderUID": "cg7mo8k9wgu0wc",
+    "ruleGroup": "Food Ordering Latency Alerts",
+    "title": "Food Ordering High P95 Latency",
+    "condition": "C",
+    "data": [
+        {
+            "refId": "A",
+            "queryType": "",
+            "relativeTimeRange": {
+                "from": 300,
+                "to": 0
+            },
+            "datasourceUid": "prometheus-food-ordering",
+            "model": {
+                "editorMode": "code",
+                "expr": "(\n  histogram_quantile(\n    0.95,\n    sum by (le) (\n      rate(http_server_requests_seconds_bucket{\n        job=\"food-ordering-spring\",\n        uri=~\"/api/menu|/api/orders\"\n      }[5m])\n    )\n  )\n)\nand on()\n(\n  sum(rate(http_server_requests_seconds_count{\n    job=\"food-ordering-spring\",\n    uri=~\"/api/menu|/api/orders\"\n  }[5m])) > 0.05\n)\n",
+                "instant": true,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "range": false,
+                "refId": "A"
+            }
+        },
+        {
+            "refId": "B",
+            "queryType": "",
+            "relativeTimeRange": {
+                "from": 300,
+                "to": 0
+            },
+            "datasourceUid": "__expr__",
+            "model": {
+                "conditions": [
+                    {
+                        "evaluator": {
+                            "params": [],
+                            "type": "gt"
+                        },
+                        "operator": {
+                            "type": "and"
+                        },
+                        "query": {
+                            "params": [
+                                "B"
+                            ]
+                        },
+                        "reducer": {
+                            "params": [],
+                            "type": "last"
+                        },
+                        "type": "query"
+                    }
+                ],
+                "datasource": {
+                    "type": "__expr__",
+                    "uid": "__expr__"
+                },
+                "expression": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "reducer": "last",
+                "refId": "B",
+                "type": "reduce"
+            }
+        },
+        {
+            "refId": "C",
+            "queryType": "",
+            "relativeTimeRange": {
+                "from": 300,
+                "to": 0
+            },
+            "datasourceUid": "__expr__",
+            "model": {
+                "conditions": [
+                    {
+                        "evaluator": {
+                            "params": [
+                                1
+                            ],
+                            "type": "gt"
+                        },
+                        "operator": {
+                            "type": "and"
+                        },
+                        "query": {
+                            "params": [
+                                "C"
+                            ]
+                        },
+                        "reducer": {
+                            "params": [],
+                            "type": "last"
+                        },
+                        "type": "query"
+                    }
+                ],
+                "datasource": {
+                    "type": "__expr__",
+                    "uid": "__expr__"
+                },
+                "expression": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "C",
+                "type": "threshold"
+            }
+        }
+    ],
+    "updated": "2026-12-18T08:33:31Z",
+    "noDataState": "OK",
+    "execErrState": "Error",
+    "for": "2m",
+    "keep_firing_for": "0s",
+    "annotations": {
+        "description": "95th percentile HTTP latency on /api/menu and /api/orders exceeded 1s while request rate > 0.05 req/s.",
+        "summary": "P95 HTTP latency exceeded 1 second for 2 consecutive minutes"
+    },
+    "labels": {
+        "service": "food-ordering-backend",
+        "severity": "warning"
+    },
+    "provenance": "file",
+    "isPaused": false,
+    "notification_settings": null,
+    "record": null
+}

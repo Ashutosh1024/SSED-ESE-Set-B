@@ -1,0 +1,58 @@
+# Prometheus Targets
+{
+    "status": "success",
+    "data": {
+        "activeTargets": [
+            {
+                "discoveredLabels": {
+                    "__address__": "backend.food-ordering.svc.cluster.local:8080",
+                    "__metrics_path__": "/actuator/prometheus",
+                    "__scheme__": "http",
+                    "__scrape_interval__": "15s",
+                    "__scrape_timeout__": "10s",
+                    "job": "food-ordering-spring"
+                },
+                "labels": {
+                    "instance": "backend.food-ordering.svc.cluster.local:8080",
+                    "job": "food-ordering-spring"
+                },
+                "scrapePool": "food-ordering-spring",
+                "scrapeUrl": "http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus",
+                "globalUrl": "http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus",
+                "lastError": "",
+                "lastScrape": "2026-12-18T08:35:16.716224177Z",
+                "lastScrapeDuration": 0.112795625,
+                "health": "up",
+                "scrapeInterval": "15s",
+                "scrapeTimeout": "10s"
+            }
+        ],
+        "droppedTargets": [],
+        "droppedTargetCounts": {
+            "food-ordering-spring": 0
+        }
+    }
+}
+
+# Mandatory PromQL Queries
+Executed UTC: 2026-12-18T08:35:20.234519+00:00
+## Query 1 - HTTP request rate
+Query: sum(rate(http_server_requests_seconds_count[5m]))
+Result: {"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797582920.243,"0.44727240839865645"]}]}}
+
+## Query 2 - P95 HTTP response latency (s)
+Query: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+Result: {"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797582920.253,"0.07437899082499988"]}]}}
+
+## Query 3 - HTTP 5xx response rate (exact)
+Query: sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+Result: {"status":"success","data":{"resultType":"vector","result":[]}}
+
+## Query 3b - HTTP 5xx response rate (dashboard zero fallback)
+Query: sum(rate(http_server_requests_seconds_count{job="food-ordering-spring",status=~"5.."}[5m])) or vector(0)
+Result: {"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797582920.263,"0"]}]}}
+
+## Panel 4 - Backend Scrape Availability
+Query: up{job="food-ordering-spring"}
+Result: {"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"up","instance":"backend.food-ordering.svc.cluster.local:8080","job":"food-ordering-spring"},"value":[1797582920.266,"1"]}]}}
+

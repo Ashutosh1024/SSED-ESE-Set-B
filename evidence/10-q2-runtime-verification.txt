@@ -1,0 +1,53 @@
+# Q1 Application Regression Check
+NAME                           READY   STATUS    RESTARTS   AGE
+pod/backend-664dfcd478-fhn46   1/1     Running   0          15m
+pod/frontend-d6fd76485-s47j7   1/1     Running   0          14m
+pod/mysql-57f794554-qzfzz      1/1     Running   0          16m
+
+NAME               TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/backend    ClusterIP   10.104.61.96     <none>        8080/TCP       15m
+service/frontend   NodePort    10.107.154.50    <none>        80:30080/TCP   14m
+service/mysql      ClusterIP   10.100.193.253   <none>        3306/TCP       16m
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-39273275-4e95-4d9a-9dcd-249fcb17de81   1Gi        RWO            standard       <unset>                 16m
+Frontend HTTP: 200
+GET /api/menu: [{"price":249,"name":"Margherita Pizza","id":1},{"price":129,"name":"Veg Burger","id":2},{"price":199,"name":"Pasta Alfredo","id":3}]
+POST /api/orders: {"message":"Demo order received","items":[{"id":1,"name":"Margherita Pizza","price":249}],"orderId":"FOOD-1797583066008"}
+
+# Monitoring Namespace Status
+NAME                             READY   STATUS    RESTARTS   AGE
+pod/grafana-7d8f4bb6b7-ppt7l     1/1     Running   0          4m31s
+pod/prometheus-bd65958b8-4dnt2   1/1     Running   0          5m59s
+
+NAME                 TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/grafana      ClusterIP   10.109.97.180    <none>        3000/TCP   4m31s
+service/prometheus   ClusterIP   10.104.102.115   <none>        9090/TCP   5m59s
+
+NAME                                   DATA   AGE
+configmap/grafana-alert-rules          1      4m31s
+configmap/grafana-dashboard-provider   1      4m31s
+configmap/grafana-dashboards           1      4m31s
+configmap/grafana-datasources          1      4m31s
+configmap/kube-root-ca.crt             1      5m59s
+configmap/prometheus-config            1      5m59s
+
+NAME                    TYPE     DATA   AGE
+secret/grafana-secret   Opaque   2      4m31s
+
+# Live URL Checks
+Prometheus /-/ready: 200
+Grafana /api/health: 200
+
+# Node Allocated Resources & Host Disk
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests      Limits
+  --------           --------      ------
+  cpu                1200m (15%)   1850m (23%)
+  memory             1052Mi (26%)  2012Mi (51%)
+  ephemeral-storage  0 (0%)        0 (0%)
+  hugepages-1Gi      0 (0%)        0 (0%)
+  hugepages-2Mi      0 (0%)        0 (0%)
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1   228Gi   194Gi   2.6Gi    99%    1.7M   27M    6%   /System/Volumes/Data

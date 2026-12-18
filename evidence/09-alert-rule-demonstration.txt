@@ -1,0 +1,245 @@
+# Controlled Alert Test - Firing State & Alertmanager Evidence (2026-12-18T08:37:26Z)
+Timeline:
+  08:34:37Z - Created temporary rule food-ordering-high-p95-latency-test (interval=30s, for=2m, expr=(vector(1.5)) and on() (vector(1) > 0.05), threshold > 1)
+  08:35:00Z - Rule transitioned to Pending (state=pending)
+  08:37:00Z - Rule transitioned to Firing / Alerting (state=firing, Alertmanager status=active)
+
+{
+    "status": "success",
+    "data": {
+        "groups": [
+            {
+                "name": "Food Ordering Latency Alert Test",
+                "file": "Food Ordering",
+                "folderUid": "cg7mo8k9wgu0wc",
+                "rules": [
+                    {
+                        "state": "firing",
+                        "name": "Food Ordering High P95 Latency (Controlled Test)",
+                        "query": "(vector(1.5)) and on() (vector(1) > 0.05)",
+                        "queriedDatasourceUIDs": [
+                            "prometheus-food-ordering"
+                        ],
+                        "duration": 120,
+                        "annotations": {
+                            "description": "Temporary test rule verifying Grafana 2m pending -> firing transition using simulated metric vector(1.5).",
+                            "summary": "Controlled test: simulated P95 latency 1.5s > 1s threshold for 2m"
+                        },
+                        "activeAt": "2026-12-18T08:37:00Z",
+                        "alerts": [
+                            {
+                                "labels": {
+                                    "alertname": "Food Ordering High P95 Latency (Controlled Test)",
+                                    "grafana_folder": "Food Ordering",
+                                    "severity": "warning",
+                                    "test_mode": "controlled-simulation"
+                                },
+                                "annotations": {
+                                    "description": "Temporary test rule verifying Grafana 2m pending -> firing transition using simulated metric vector(1.5).",
+                                    "summary": "Controlled test: simulated P95 latency 1.5s > 1s threshold for 2m"
+                                },
+                                "state": "Alerting",
+                                "activeAt": "2026-12-18T08:37:00Z",
+                                "value": "1e+00"
+                            }
+                        ],
+                        "totals": {
+                            "alerting": 1
+                        },
+                        "totalsFiltered": {
+                            "alerting": 1
+                        },
+                        "uid": "food-ordering-high-p95-latency-test",
+                        "folderUid": "cg7mo8k9wgu0wc",
+                        "labels": {
+                            "severity": "warning",
+                            "test_mode": "controlled-simulation"
+                        },
+                        "health": "ok",
+                        "type": "alerting",
+                        "lastEvaluation": "2026-12-18T08:37:30Z",
+                        "evaluationTime": 0.022590544,
+                        "isPaused": false
+                    }
+                ],
+                "totals": {
+                    "firing": 1
+                },
+                "interval": 30,
+                "lastEvaluation": "2026-12-18T08:37:30Z",
+                "evaluationTime": 0.022590544
+            },
+            {
+                "name": "Food Ordering Latency Alerts",
+                "file": "Food Ordering",
+                "folderUid": "cg7mo8k9wgu0wc",
+                "rules": [
+                    {
+                        "state": "inactive",
+                        "name": "Food Ordering High P95 Latency",
+                        "query": "(\n  histogram_quantile(\n    0.95,\n    sum by (le) (\n      rate(http_server_requests_seconds_bucket{\n        job=\"food-ordering-spring\",\n        uri=~\"/api/menu|/api/orders\"\n      }[5m])\n    )\n  )\n)\nand on()\n(\n  sum(rate(http_server_requests_seconds_count{\n    job=\"food-ordering-spring\",\n    uri=~\"/api/menu|/api/orders\"\n  }[5m])) > 0.05\n)\n",
+                        "queriedDatasourceUIDs": [
+                            "prometheus-food-ordering"
+                        ],
+                        "duration": 120,
+                        "annotations": {
+                            "description": "95th percentile HTTP latency on /api/menu and /api/orders exceeded 1s while request rate > 0.05 req/s.",
+                            "summary": "P95 HTTP latency exceeded 1 second for 2 consecutive minutes"
+                        },
+                        "alerts": [
+                            {
+                                "labels": {
+                                    "alertname": "Food Ordering High P95 Latency",
+                                    "grafana_folder": "Food Ordering",
+                                    "service": "food-ordering-backend",
+                                    "severity": "warning"
+                                },
+                                "annotations": {
+                                    "description": "95th percentile HTTP latency on /api/menu and /api/orders exceeded 1s while request rate > 0.05 req/s.",
+                                    "summary": "P95 HTTP latency exceeded 1 second for 2 consecutive minutes"
+                                },
+                                "state": "Normal",
+                                "activeAt": "2026-12-18T08:34:10Z",
+                                "value": ""
+                            }
+                        ],
+                        "totals": {
+                            "normal": 1
+                        },
+                        "totalsFiltered": {
+                            "normal": 1
+                        },
+                        "uid": "food-ordering-high-p95-latency",
+                        "folderUid": "cg7mo8k9wgu0wc",
+                        "labels": {
+                            "service": "food-ordering-backend",
+                            "severity": "warning"
+                        },
+                        "health": "ok",
+                        "type": "alerting",
+                        "lastEvaluation": "2026-12-18T08:37:40Z",
+                        "evaluationTime": 0.024982674,
+                        "isPaused": false,
+                        "provenance": "file"
+                    }
+                ],
+                "totals": {
+                    "inactive": 1
+                },
+                "interval": 30,
+                "lastEvaluation": "2026-12-18T08:37:40Z",
+                "evaluationTime": 0.024982674
+            }
+        ],
+        "totals": {
+            "firing": 1,
+            "inactive": 1
+        }
+    }
+}
+
+# Alertmanager Active Alerts
+[
+    {
+        "annotations": {
+            "__orgId__": "1",
+            "__value_string__": "[ var='A' labels={} value=1.5 ], [ var='B' labels={} value=1.5 ], [ var='C' labels={} value=1 ]",
+            "__values__": "{\"A\":1.5,\"B\":1.5,\"C\":1}",
+            "description": "Temporary test rule verifying Grafana 2m pending -> firing transition using simulated metric vector(1.5).",
+            "summary": "Controlled test: simulated P95 latency 1.5s > 1s threshold for 2m"
+        },
+        "endsAt": "2026-12-18T08:39:30.000Z",
+        "fingerprint": "d5b1dbe7d9dfb524",
+        "receivers": [
+            {
+                "name": "grafana-default-email"
+            }
+        ],
+        "startsAt": "2026-12-18T08:37:00.000Z",
+        "status": {
+            "inhibitedBy": [],
+            "silencedBy": [],
+            "state": "active"
+        },
+        "updatedAt": "2026-12-18T08:37:30.047Z",
+        "generatorURL": "http://localhost:3000/alerting/grafana/food-ordering-high-p95-latency-test/view",
+        "labels": {
+            "__alert_rule_uid__": "food-ordering-high-p95-latency-test",
+            "alertname": "Food Ordering High P95 Latency (Controlled Test)",
+            "grafana_folder": "Food Ordering",
+            "severity": "warning",
+            "test_mode": "controlled-simulation"
+        }
+    }
+]
+{
+    "status": "success",
+    "data": {
+        "groups": [
+            {
+                "name": "Food Ordering Latency Alerts",
+                "file": "Food Ordering",
+                "folderUid": "cg7mo8k9wgu0wc",
+                "rules": [
+                    {
+                        "state": "inactive",
+                        "name": "Food Ordering High P95 Latency",
+                        "query": "(\n  histogram_quantile(\n    0.95,\n    sum by (le) (\n      rate(http_server_requests_seconds_bucket{\n        job=\"food-ordering-spring\",\n        uri=~\"/api/menu|/api/orders\"\n      }[5m])\n    )\n  )\n)\nand on()\n(\n  sum(rate(http_server_requests_seconds_count{\n    job=\"food-ordering-spring\",\n    uri=~\"/api/menu|/api/orders\"\n  }[5m])) > 0.05\n)\n",
+                        "queriedDatasourceUIDs": [
+                            "prometheus-food-ordering"
+                        ],
+                        "duration": 120,
+                        "annotations": {
+                            "description": "95th percentile HTTP latency on /api/menu and /api/orders exceeded 1s while request rate > 0.05 req/s.",
+                            "summary": "P95 HTTP latency exceeded 1 second for 2 consecutive minutes"
+                        },
+                        "alerts": [
+                            {
+                                "labels": {
+                                    "alertname": "Food Ordering High P95 Latency",
+                                    "grafana_folder": "Food Ordering",
+                                    "service": "food-ordering-backend",
+                                    "severity": "warning"
+                                },
+                                "annotations": {
+                                    "description": "95th percentile HTTP latency on /api/menu and /api/orders exceeded 1s while request rate > 0.05 req/s.",
+                                    "summary": "P95 HTTP latency exceeded 1 second for 2 consecutive minutes"
+                                },
+                                "state": "Normal",
+                                "activeAt": "2026-12-18T08:34:10Z",
+                                "value": ""
+                            }
+                        ],
+                        "totals": {
+                            "normal": 1
+                        },
+                        "totalsFiltered": {
+                            "normal": 1
+                        },
+                        "uid": "food-ordering-high-p95-latency",
+                        "folderUid": "cg7mo8k9wgu0wc",
+                        "labels": {
+                            "service": "food-ordering-backend",
+                            "severity": "warning"
+                        },
+                        "health": "ok",
+                        "type": "alerting",
+                        "lastEvaluation": "2026-12-18T08:37:40Z",
+                        "evaluationTime": 0.024982674,
+                        "isPaused": false,
+                        "provenance": "file"
+                    }
+                ],
+                "totals": {
+                    "inactive": 1
+                },
+                "interval": 30,
+                "lastEvaluation": "2026-12-18T08:37:40Z",
+                "evaluationTime": 0.024982674
+            }
+        ],
+        "totals": {
+            "inactive": 1
+        }
+    }
+}
